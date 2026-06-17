@@ -1,0 +1,358 @@
+/* ============================================================
+   STERLITZ – Global Design System
+   ============================================================ */
+
+/* --- Google Fonts fallback (already loaded via index.html) --- */
+
+/* --- CSS Custom Properties --- */
+:root {
+  /* Backgrounds */
+  --bg-primary: #17161A;
+  --bg-secondary: #1D1C21;
+  --bg-card: #222028;
+  --bg-elevated: #2A2830;
+  --bg-overlay: rgba(23, 22, 26, 0.85);
+
+  /* Olive / Sage Green */
+  --olive: #8A9B6E;
+  --olive-light: #A4B585;
+  --olive-dark: #5E6B4A;
+  --olive-subtle: rgba(138, 155, 110, 0.12);
+  --olive-border: rgba(138, 155, 110, 0.2);
+
+  /* Gold / Amber */
+  --gold: #C49849;
+  --gold-light: #D4AF6A;
+  --gold-glow: rgba(196, 152, 73, 0.35);
+  --gold-subtle: rgba(196, 152, 73, 0.08);
+
+  /* Wood */
+  --wood: #3D2B1F;
+  --wood-light: #5C3D2E;
+
+  /* Text */
+  --text-primary: #EDE8DC;
+  --text-secondary: #9A9080;
+  --text-dim: #5C5750;
+
+  /* Borders */
+  --border: rgba(138, 155, 110, 0.15);
+  --border-subtle: rgba(237, 232, 220, 0.06);
+  --border-gold: rgba(196, 152, 73, 0.2);
+
+  /* Typography */
+  --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing */
+  --section-py: clamp(72px, 11vw, 128px);
+  --container-max: 1200px;
+  --container-pad: clamp(20px, 5vw, 64px);
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Transitions */
+  --transition: 0.3s ease;
+  --transition-slow: 0.6s ease;
+}
+
+/* --- Reset --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+h1 { font-size: clamp(2.4rem, 6vw, 5rem); letter-spacing: 0.02em; }
+h2 { font-size: clamp(1.8rem, 4vw, 3.2rem); letter-spacing: 0.02em; }
+h3 { font-size: clamp(1.3rem, 2.5vw, 2rem); }
+h4 { font-size: clamp(1.1rem, 2vw, 1.5rem); }
+
+p {
+  color: var(--text-secondary);
+  font-size: clamp(0.9rem, 1.5vw, 1rem);
+  line-height: 1.8;
+  max-width: 70ch; /* Optimal reading line length */
+}
+
+/* Reset max-width for structural/layout p elements */
+p.section-label,
+nav p,
+.no-max-width p {
+  max-width: none;
+}
+
+/* --- Layout Utilities --- */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+}
+
+.section {
+  padding: var(--section-py) 0;
+}
+
+.section--dark {
+  background-color: var(--bg-secondary);
+}
+
+.section--card {
+  background-color: var(--bg-card);
+}
+
+/* --- Buttons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.btn--primary {
+  background-color: var(--olive);
+  color: var(--bg-primary);
+}
+
+.btn--primary:hover {
+  background-color: var(--olive-light);
+  transform: translateY(-1px);
+}
+
+.btn--outline {
+  border: 1px solid var(--olive-border);
+  color: var(--text-primary);
+}
+
+.btn--outline:hover {
+  border-color: var(--olive);
+  background-color: var(--olive-subtle);
+  transform: translateY(-1px);
+}
+
+.btn--gold {
+  background-color: var(--gold);
+  color: var(--bg-primary);
+}
+
+.btn--gold:hover {
+  background-color: var(--gold-light);
+  transform: translateY(-1px);
+}
+
+/* --- Divider --- */
+.divider {
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin: 16px 0 24px;
+}
+
+.divider--center {
+  margin: 16px auto 24px;
+}
+
+/* --- Section Label --- */
+.section-label {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 12px;
+  max-width: none; /* override paragraph max-width */
+}
+
+/* --- Cards --- */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: all var(--transition);
+}
+
+.card:hover {
+  border-color: var(--olive-border);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+}
+
+/* --- Placeholder Image --- */
+.img-placeholder {
+  width: 100%;
+  background-color: var(--bg-elevated);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.img-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(138,155,110,0.06) 0%, transparent 50%, rgba(196,152,73,0.04) 100%);
+}
+
+.img-placeholder__label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Star Rating --- */
+.stars {
+  display: flex;
+  gap: 3px;
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--olive-dark);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--olive);
+}
+
+/* --- Animations --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes logoGlow {
+  0%, 100% {
+    text-shadow:
+      0 0 20px rgba(196, 152, 73, 0),
+      0 0 60px rgba(196, 152, 73, 0);
+  }
+  40%, 60% {
+    text-shadow:
+      0 0 30px rgba(196, 152, 73, 0.35),
+      0 0 80px rgba(196, 152, 73, 0.15),
+      0 0 120px rgba(138, 155, 110, 0.1);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(138, 155, 110, 0); }
+  50% { box-shadow: 0 0 0 4px rgba(138, 155, 110, 0.1); }
+}
+
+/* --- Responsive helpers --- */
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .hide-desktop {
+    display: none !important;
+  }
+}
+
+/* --- Selection --- */
+::selection {
+  background-color: rgba(138, 155, 110, 0.3);
+  color: var(--text-primary);
+}
+
+/* --- Focus visible --- */
+:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 3px;
+  border-radius: 3px;
+}

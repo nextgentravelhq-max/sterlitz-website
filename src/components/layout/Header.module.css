@@ -1,0 +1,321 @@
+/* ─────────────────────────────────────────────────────────
+   Header
+   z-index stack:
+     header         1000   (below overlay/drawer on mobile)
+     mobileOverlay  1001   (dims page + header area)
+     mobileMenu     1002   (drawer, above overlay)
+     burger         1003   (always tappable, above everything)
+───────────────────────────────────────────────────────── */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: background-color 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+}
+
+.header.scrolled {
+  background-color: rgba(23, 22, 26, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: var(--border-subtle);
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.4);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: 72px;
+}
+
+/* ── Logo ──────────────────────────────────────────────── */
+.logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.logoName {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+  text-transform: uppercase;
+}
+
+.logo:hover .logoName {
+  color: var(--gold-light);
+}
+
+.logoTagline {
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-top: 2px;
+}
+
+/* ── Desktop Nav ───────────────────────────────────────── */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.navLink {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  transition: color 0.25s ease, background-color 0.25s ease;
+  white-space: nowrap;
+}
+
+.navLink:hover {
+  color: var(--text-primary);
+  background-color: rgba(237, 232, 220, 0.05);
+}
+
+.navLinkActive {
+  color: var(--text-primary);
+}
+
+.navLinkActive::after {
+  content: '';
+  display: block;
+  width: 16px;
+  height: 1px;
+  background: var(--gold);
+  margin: 3px auto 0;
+  border-radius: 1px;
+}
+
+/* ── CTA ───────────────────────────────────────────────── */
+.ctaBtn {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  padding: 10px 20px;
+}
+
+/* ── Burger ────────────────────────────────────────────────
+   Extracted from <header> so it lives in its own stacking
+   context above the overlay (1001) and drawer (1002).
+───────────────────────────────────────────────────────── */
+.burger {
+  display: none;
+  position: fixed;
+  top: 14px;
+  right: var(--container-pad);
+  z-index: 1003;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  /* subtle hit-area background when menu is open */
+  transition: background-color 0.2s ease;
+}
+
+.burger:hover {
+  background-color: rgba(237, 232, 220, 0.06);
+}
+
+.burger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform-origin: center;
+}
+
+.burgerOpen span:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+.burgerOpen span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.burgerOpen span:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* ── Mobile Overlay ────────────────────────────────────── */
+.mobileOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  z-index: 1001;
+  transition: background 0.3s ease;
+  pointer-events: none;
+}
+
+.mobileOverlayOpen {
+  background: rgba(0, 0, 0, 0.65);
+  pointer-events: all;
+}
+
+/* ── Mobile Drawer ─────────────────────────────────────── */
+.mobileMenu {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(320px, 88vw);
+  background-color: var(--bg-card);
+  border-left: 1px solid var(--border-subtle);
+  z-index: 1002;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+}
+
+.mobileMenuOpen {
+  transform: translateX(0);
+}
+
+/* Drawer header / logo */
+.mobileMenuHeader {
+  padding: 20px 28px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  /* vertically align with the header bar on the left */
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+}
+
+.mobileMenuLogo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.mobileMenuLogoName {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+}
+
+.mobileMenuLogo:hover .mobileMenuLogoName {
+  color: var(--gold-light);
+}
+
+.mobileMenuLogoTagline {
+  font-family: var(--font-body);
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-top: 3px;
+}
+
+/* Nav links */
+.mobileLinks {
+  flex: 1;
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobileLink {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  padding: 14px 28px;
+  border-left: 2px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.mobileLink:hover {
+  color: var(--text-primary);
+  background-color: var(--olive-subtle);
+}
+
+.mobileLinkActive {
+  color: var(--text-primary);
+  border-left-color: var(--gold);
+  background-color: var(--gold-subtle);
+}
+
+.mobileFooter {
+  padding: 20px 28px 32px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* ── Responsive: 1024px ────────────────────────────────── */
+@media (max-width: 1024px) {
+  .nav {
+    gap: 2px;
+  }
+  .navLink {
+    padding: 8px 8px;
+    font-size: 0.75rem;
+  }
+}
+
+/* ── Responsive: ≤860px – activate mobile layout ────────── */
+@media (max-width: 860px) {
+  .nav,
+  .ctaBtn {
+    display: none;
+  }
+
+  /* Compact header height on mobile */
+  .inner {
+    height: 64px;
+  }
+
+  /* Slightly smaller logo on mobile */
+  .logoName {
+    font-size: 1.38rem;
+  }
+
+  .logoTagline {
+    font-size: 0.56rem;
+  }
+
+  /* Show burger (fixed, outside header) */
+  .burger {
+    display: flex;
+    top: 12px;
+  }
+
+  /* Show overlay and drawer */
+  .mobileOverlay {
+    display: block;
+  }
+
+  .mobileMenu {
+    display: flex;
+  }
+}

@@ -1,0 +1,258 @@
+.footer {
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: clamp(56px, 8vw, 96px);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.2fr 1.5fr;
+  gap: 48px;
+  padding-bottom: clamp(48px, 7vw, 80px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Brand Column */
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.logoName {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+}
+
+.logo:hover .logoName {
+  color: var(--gold-light);
+}
+
+.logoTagline {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-top: 3px;
+}
+
+.brandText {
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  max-width: 300px;
+}
+
+.founded {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+}
+
+.instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--olive);
+  transition: color 0.25s ease;
+  margin-top: 4px;
+}
+
+.instagram:hover {
+  color: var(--olive-light);
+}
+
+/* Generic columns */
+.colTitle {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 20px;
+}
+
+/* Nav Column */
+.navCol {}
+
+.linkList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footerLink {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  transition: color 0.25s ease;
+  line-height: 1.6;
+}
+
+.footerLink:hover {
+  color: var(--text-primary);
+}
+
+/* Hours Column */
+.hoursCol {}
+
+.hoursList {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.hoursRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hoursDay {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  min-width: 90px;
+}
+
+.hoursTime {
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+/* Contact Column */
+.contactCol {}
+
+.address {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.address p {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.contactLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.contactLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  transition: color 0.25s ease;
+}
+
+.contactLink:hover {
+  color: var(--text-primary);
+}
+
+.contactBtn {
+  font-size: 0.75rem;
+  padding: 10px 20px;
+}
+
+/* Bottom bar */
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24px;
+  padding-bottom: 32px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.copyright {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.legalLinks {
+  display: flex;
+  gap: 24px;
+}
+
+.legalLink {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  transition: color 0.25s ease;
+}
+
+.legalLink:hover {
+  color: var(--text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .top {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer {
+    padding-top: clamp(40px, 8vw, 64px);
+  }
+
+  .top {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-bottom: clamp(36px, 8vw, 56px);
+  }
+
+  .brandText {
+    max-width: 100%;
+  }
+
+  .hoursDay {
+    min-width: 80px;
+  }
+
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 20px;
+    padding-bottom: 28px;
+  }
+
+  .legalLinks {
+    gap: 16px;
+  }
+
+  /* Show nav and hours inline on small screens */
+  .linkList {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 16px;
+  }
+
+  .contactBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}
