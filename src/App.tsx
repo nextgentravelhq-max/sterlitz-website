@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation, Link } from 'react-router-dom'
 import { useEffect, lazy, Suspense } from 'react'
 import { Header } from './components/layout/Header'
 import { Footer } from './components/layout/Footer'
@@ -88,9 +88,9 @@ function NotFound() {
       <p style={{ color: 'var(--text-secondary)' }}>
         Aber das Sterlitz schon – komm einfach vorbei.
       </p>
-      <a href="/" className="btn btn--outline" style={{ marginTop: 16 }}>
+      <Link to="/" className="btn btn--outline" style={{ marginTop: 16 }}>
         Zurück zur Startseite
-      </a>
+      </Link>
     </main>
   )
 }
